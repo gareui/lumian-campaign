@@ -1,104 +1,165 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumian — Papan Kampanye Palebank</title>
+<title>Lumian</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(180deg,#0d1b24,#162c36 45%,#0a141b);color:#e8e0cc;min-height:100vh}
-header{padding:22px 18px 10px;text-align:center}h1{margin:0;font-size:clamp(28px,6vw,46px);letter-spacing:2px;color:#f2e7c9}
-.sub{color:#9fc3c9;font-style:italic;margin-top:6px}.wrap{max-width:1100px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 340px;gap:16px}
-@media(max-width:820px){.wrap{grid-template-columns:1fr}}
-.card{background:rgba(20,38,48,.88);border:1px solid #3d5a63;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 10px 30px #0008}
-h2{margin:0 0 10px;color:#d9c48a;font-size:20px}h3{color:#bcd6da;margin:14px 0 6px}
-p,li{line-height:1.55}.muted{color:#a9b8b5}.tag{display:inline-block;background:#23424d;border:1px solid #4b727c;border-radius:999px;padding:3px 10px;margin:2px;font-size:13px}
-.bar{height:14px;background:#0a141b;border-radius:99px;overflow:hidden;border:1px solid #4b727c}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7fb069,#d9c48a)}
-button{background:#d9c48a;color:#16242b;border:0;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer;margin:4px}
-button.secondary{background:#23424d;color:#e8e0cc;border:1px solid #4b727c}button:disabled{opacity:.45}
-input,textarea,select{background:#0d1b24;color:#e8e0cc;border:1px solid #4b727c;border-radius:10px;padding:10px;width:100%}
-.item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #2c454f;padding:10px 0}.used{opacity:.45;text-decoration:line-through}
-.dice{font-size:54px;text-align:center;padding:10px}.log{max-height:180px;overflow:auto;background:#0a141b;border-radius:10px;padding:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.npc{background:#12262f;border:1px solid #2c454f;border-radius:12px;padding:10px}
-footer{text-align:center;color:#8fa8a8;padding:20px}.slot{font-size:24px;letter-spacing:4px;cursor:pointer}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:#0d1b24;color:#e8e0cc;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:14px 14px 20px}
+h1{margin:0;font-size:28px;letter-spacing:3px;color:#f2e7c9;text-align:center}
+.sub{text-align:center;color:#9fc3c9;font-size:14px;margin:2px 0 12px}
+.card{background:#142631;border:1px solid #2c454f;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hpnum{font-size:30px;font-weight:800;color:#f2e7c9}
+.bar{height:12px;background:#0a141b;border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7fb069,#d9c48a);transition:width .25s}
+button{background:#d9c48a;color:#16242b;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;cursor:pointer;min-height:48px}
+button.ghost{background:#1d3642;color:#e8e0cc;border:1px solid #3d5a63}
+button:active{transform:scale(.97)}
+.slots{font-size:30px;letter-spacing:8px;cursor:pointer;color:#d9c48a;padding:4px}
+.label{font-size:13px;color:#9fc3c9;text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.item{background:#0f222c;border:1px solid #2c454f;border-radius:14px;padding:12px 4px 8px;text-align:center;cursor:pointer;min-height:72px}
+.item .ic{font-size:28px;line-height:1}
+.item .nm{font-size:11px;color:#cfe0dd;margin-top:6px;line-height:1.25}
+.item.used{opacity:.35}
+.item.used .nm{text-decoration:line-through}
+.dicewrap{text-align:center}
+.diceface{font-size:42px;font-weight:800;color:#f2e7c9;min-height:50px;line-height:50px}
+.diceres{color:#9fc3c9;min-height:20px;margin-bottom:8px}
+textarea{width:100%;background:#0f222c;color:#e8e0cc;border:1px solid #2c454f;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;resize:vertical}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabs button{padding:12px 2px;font-size:14px}
+.sheet{position:fixed;inset:0;background:rgba(4,10,14,.72);display:none;align-items:flex-end;z-index:9}
+.sheet.open{display:flex}
+.sheetbox{background:#142631;border-top:2px solid #3d5a63;border-radius:20px 20px 0 0;width:100%;max-width:520px;margin:auto;max-height:82vh;overflow:auto;padding:20px 18px 28px}
+.sheetbox h2{margin:0 0 12px;color:#d9c48a;font-size:20px}
+.sheetbox p,.sheetbox li{line-height:1.6;color:#d8e2dc}
+.sheetbox ul{padding-left:20px;margin:0}
+.sheetbox li{margin-bottom:8px}
+.npc{padding:10px 0;border-bottom:1px solid #2c454f}
+.npc b{color:#f2e7c9}.npc span{color:#a9b8b5;display:block;font-size:14px;margin-top:2px;line-height:1.45}
+.close{width:100%;margin-top:16px}
+.bonus{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0}
+.bonus button{padding:8px 14px;min-height:44px}
 </style></head><body>
-<header><h1>LUMIAN</h1><div class="sub">Papan Kampanye Palebank — Sesi 2 menunggu pagi</div>
-<div><span class="tag">Elf Warlock Lv 3</span><span class="tag">Pact of the Tome</span><span class="tag">Penjaga Danau</span></div></header>
-<div class="wrap"><main>
-<section class="card"><h2>📖 Ringkasan Sesi 1</h2>
-<p>Pagi di Palebank dimulai dengan ikan-ikan mati bermata putih di keramba Bibi Sella dan jejak kaki tanpa tumit menghadap warungnya. Di mulut seekor ikan, Lumian menemukan <b>koin hitam telinga</b> yang belajar suara: Bibi Sella, Urgon yang tertawa, lalu suara Lumian sendiri.</p>
-<p>Sosok berwajah Bibi Sella berdiri di atas air dan menjelaskan: sesuatu tidur di dasar danau, dan koin itu telinganya. Lumian menolak mengembalikannya, meminta bekal, lalu datang sendiri menjawab panggilan danau. Ia mendongengkan <b>Himmel</b>, pahlawan masa kecilnya, sampai dari dasar danau terdengar kalimat pertama yang bukan tiruan:</p>
-<p style="font-style:italic;color:#d9c48a">“Kalau Aku bangun… Aku mau jadi seperti Himmel.”</p>
-<p>Di kedai Ikan Mabuk, Lumian menitipkan koin hitam kepada Bibi Sella dengan pesan jangan berkata jahat di dekatnya. Ia memancing <b>Corvin</b>, mata-mata perkumpulan, ke gudang perahu bersama Tomas. Kebohongannya terlalu mulus, Corvin menyadarinya, dan Lumian membalik keadaan sampai Corvin bercerita: sesuatu di danau adalah anak tersesat yang dulu diberi makan dan nama, perjanjian memakan penjaganya, Urgon penjaga terakhir yang sakit, dan Lumian penggantinya.</p>
-<p>Lumian menyuruh Corvin menyampaikan kepada perkumpulan: <b>“sebentar lagi pahlawan akan bangun.”</b> Ia menjelaskan semuanya kepada Tomas, sahabat yang kini ikut menjaga. Malamnya ia bermeditasi menemui suara dari balik kabut, mengorbankan kue Bibi Sella untuk dua koin jimat sekali pakai, lalu mendongengkan koin hitam sampai ia sendiri tertidur.</p>
-<p class="muted">Sesi 1 selesai damai. Sesi 2 belum dimulai: besok pagi di Palebank.</p></section>
+<div class="wrap">
+<h1>LUMIAN</h1>
+<div class="sub">Elf Warlock · Lv 3 · Sesi 2 menunggu pagi</div>
 
-<section class="card"><h2>👥 Tokoh yang Dikenal</h2><div class="grid">
-<div class="npc"><b>Bibi Sella</b><p class="muted">Pemilik warung. Dititipi koin hitam, dijanjikan jangan berkata jahat. Kebaikannya mengajari Dia.</p></div>
-<div class="npc"><b>Tomas</b><p class="muted">Sahabat Lumian. Tahu semuanya, ikut menjaga dari jauh dan mendengar kabar di kedai.</p></div>
-<div class="npc"><b>Corvin</b><p class="muted">Mata-mata perkumpulan. Membawa pesan “pahlawan akan bangun”.</p></div>
-<div class="npc"><b>Elro Aldataur</b><p class="muted">Kepala desa. Curiga pada Lumian sejak lama.</p></div>
-<div class="npc"><b>Urgon Wenth</b><p class="muted">Pahlawan dan penjaga danau terakhir. Sakit karena perjanjian memakannya.</p></div>
-<div class="npc"><b>Dia di Dasar Danau</b><p class="muted">Anak tersesat yang tumbuh dalam tidur. Sedang belajar bicara dan ingin jadi seperti Himmel.</p></div>
-<div class="npc"><b>Suara dari Balik Kabut</b><p class="muted">Patron Lumian. Memberi kekuatan, menagih harga, memperingatkan perkumpulan akan datang.</p></div>
-</div></section>
+<section class="card">
+<div class="row"><span class="label">HP</span><span class="hpnum" id="hpText">24</span></div>
+<div class="bar"><i id="hpBar" style="width:100%"></i></div>
+<div class="row">
+<button class="ghost" onclick="hp(-1)">−1</button>
+<button class="ghost" onclick="rest()">Istirahat</button>
+<button class="ghost" onclick="hp(1)">+1</button>
+</div>
+<div class="row" style="margin-top:14px"><span class="label">Slot mantra</span><span class="slots" id="slots" title="Ketuk untuk memakai/memulihkan"></span></div>
+</section>
 
-<section class="card"><h2>🧭 Janji & Ancaman Menggantung</h2><ul>
-<li>Perkumpulan akan datang, dan tidak semua seperti Corvin.</li>
-<li>Dia belajar dari setiap suara di dekat koin hitam, termasuk kebohongan.</li>
-<li>Perjanjian memakan penjaga yang takut; belum diketahui apa yang ia lakukan pada penjaga yang percaya.</li>
-<li>Elro mungkin mulai bertanya-tanya.</li>
-<li>Urgon masih sakit, dan Lumian belum menemuinya setelah menjadi pengganti.</li>
-<li>Dongeng berikutnya akan membentuk pahlawan seperti apa yang bangun.</li></ul></section>
+<section class="card">
+<div class="label">Barang · ketuk untuk detail</div>
+<div class="grid" id="inv"></div>
+</section>
 
-<section class="card"><h2>✍️ Catatan Bebas</h2>
-<textarea id="notes" rows="6" placeholder="Tulis rencana, dugaan, atau dongeng berikutnya untuk Dia…"></textarea>
-<p class="muted" id="saved">Tersimpan otomatis di browser ini.</p></section>
-</main>
+<section class="card dicewrap">
+<div class="diceface" id="diceFace">d20</div>
+<div class="diceres" id="diceResult"></div>
+<div class="bonus"><span class="label">Bonus</span>
+<button class="ghost" onclick="bonusStep(-1)">−</button><b id="bonusText">+3</b><button class="ghost" onclick="bonusStep(1)">+</button></div>
+<div class="row">
+<button class="ghost" onclick="roll(6)">d6</button>
+<button style="flex:1" onclick="roll(20)">Lempar d20</button>
+<button class="ghost" onclick="roll(10)">d10</button>
+</div>
+</section>
 
-<aside>
-<section class="card"><h2>🧝 Lumian</h2>
-<p>Licik, pemberontak, pemberani, introvert. Lebih baik diam kalau ada yang lebih bisa diandalkan, tapi orang pertama yang maju kalau orang yang ia sayangi terancam.</p>
-<label>HP <b id="hpText">24 / 24</b></label><div class="bar"><i id="hpBar" style="width:100%"></i></div>
-<div><button class="secondary" onclick="hp(-1)">−1 HP</button><button class="secondary" onclick="hp(1)">+1 HP</button><button onclick="rest()">Istirahat</button></div>
-<p>Slot mantra level 2<br><span class="slot" id="slots" title="Ketuk untuk memakai/memulihkan"></span></p>
-<p class="muted">Ketuk lingkaran slot untuk menandai terpakai. Istirahat pendek memulihkannya.</p></section>
+<section class="card">
+<div class="label" style="margin-bottom:8px">Catatan</div>
+<textarea id="notes" rows="2" placeholder="Tulis di sini…"></textarea>
+</section>
 
-<section class="card"><h2>✨ Mantra</h2><ul>
-<li><b>Eldritch Blast</b> — tanpa batas</li><li><b>Hex</b> — kutukan</li><li><b>Armor of Agathys</b> — es pelindung</li>
-<li><b>Charm Person</b> — dianggap teman sementara</li><li><b>Suggestion</b> — menanamkan saran masuk akal</li>
-<li><b>Minor Illusion</b> — suara/gambar kecil palsu</li><li><b>Prestidigitation</b> — trik kecil serbaguna</li>
-<li><b>Thaumaturgy</b> — suara menggelegar, pintu berderit, mata menyala</li></ul></section>
+<nav class="tabs">
+<button class="ghost" onclick="openSheet('cerita')">Cerita</button>
+<button class="ghost" onclick="openSheet('tokoh')">Tokoh</button>
+<button class="ghost" onclick="openSheet('mantra')">Mantra</button>
+<button class="ghost" onclick="openSheet('janji')">Janji</button>
+</nav>
+</div>
 
-<section class="card"><h2>🎒 Inventaris</h2><div id="inv"></div></section>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+<div class="sheetbox"><div id="sheetBody"></div>
+<button class="close" onclick="closeSheet()">Tutup</button></div></div>
 
-<section class="card"><h2>🎲 Dadu</h2>
-<label>Bonus</label><input id="bonus" type="number" value="3">
-<div class="dice" id="diceFace">🎲</div><p id="diceResult" style="text-align:center">Siap melempar d20.</p>
-<button onclick="roll(20)">Lempar d20</button><button class="secondary" onclick="roll(10)">d10</button><button class="secondary" onclick="roll(6)">d6</button>
-<div class="log" id="diceLog"></div></section>
-</aside></div>
-<footer>DM tetap Arrodes di chat. Web ini papan kampanye, bukan DM AI penuh.<br>Data HP, slot, barang terpakai, catatan, dan riwayat dadu tersimpan otomatis di browser ini.</footer>
 <script>
 const items=[
-["Belati","Senjata jarak dekat",0],["Buku Kabut","Pact of the Tome, hanya Lumian yang bisa membaca",0],
-["Sisik Hitam","Terpasang di dada, menahan satu serangan mematikan",1],
-["Botol Air Danau","Tiga teguk: bernapas & mendengar di bawah air ±1 jam",1],
-["Koin Mata Tertutup","Koin tembaga tua: kabut tebal, Lumian & yang dipegang bisa melihat menembus",1],
-["Koin Mulut Miring","Koin tembaga baru: suaramu dari arah lain, suara orang yang pernah didengar",1],
-["Koin Hitam Telinga","Belajar suara, sedang diajari jadi baik lewat dongeng Himmel & kebaikan Bibi Sella",0]];
+["⚔️","Belati","Senjata jarak dekat.",0],
+["📖","Buku Kabut","Pact of the Tome. Hanya Lumian yang bisa membaca.",0],
+["🛡️","Sisik Hitam","Terpasang di dada. Menahan satu serangan mematikan, sekali pakai.",1],
+["💧","Air Danau","Tiga teguk: bernapas dan mendengar di bawah air ±1 jam.",1],
+["🌫️","Mata Tertutup","Koin tembaga tua, sekali pakai: kabut tebal, Lumian dan yang dipegangnya bisa melihat menembus.",1],
+["🎭","Mulut Miring","Koin tembaga baru, sekali pakai: suaramu terdengar dari arah lain, dengan suara orang yang pernah didengar.",1],
+["👂","Koin Telinga","Belajar suara. Sedang diajari jadi baik lewat dongeng Himmel dan kebaikan Bibi Sella.",0]];
+const sheets={
+cerita:`<h2>Sesi 1</h2><ul>
+<li>Ikan mati bermata putih. Di mulutnya: koin hitam telinga yang belajar suara.</li>
+<li>Sosok berwajah Bibi Sella berdiri di atas air. Sesuatu tidur di dasar danau, koin itu telinganya.</li>
+<li>Lumian meminta bekal, lalu mendongengkan Himmel di dermaga.</li>
+<li>“Kalau Aku bangun… Aku mau jadi seperti Himmel.”</li>
+<li>Koin dititipkan ke Bibi Sella: jangan berkata jahat di dekatnya.</li>
+<li>Corvin, mata-mata perkumpulan, dibalik keadaannya. Pesan Lumian: “sebentar lagi pahlawan akan bangun.”</li>
+<li>Tomas tahu semuanya, ikut menjaga.</li>
+<li>Meditasi menemui suara kabut. Kue Bibi Sella dikorbankan jadi dua koin jimat.</li>
+<li>Lumian mendongeng sampai tertidur. Sesi 2: besok pagi.</li></ul>`,
+tokoh:`<h2>Tokoh</h2>
+<div class="npc"><b>Bibi Sella</b><span>Pemilik warung. Kebaikannya mengajari Dia.</span></div>
+<div class="npc"><b>Tomas</b><span>Sahabat. Tahu semuanya, ikut menjaga.</span></div>
+<div class="npc"><b>Corvin</b><span>Mata-mata perkumpulan. Membawa pesan Lumian.</span></div>
+<div class="npc"><b>Elro</b><span>Kepala desa. Curiga pada Lumian.</span></div>
+<div class="npc"><b>Urgon Wenth</b><span>Penjaga danau terakhir. Sakit, perjanjian memakannya.</span></div>
+<div class="npc"><b>Dia di Dasar Danau</b><span>Anak tersesat yang tumbuh dalam tidur. Ingin jadi seperti Himmel.</span></div>
+<div class="npc"><b>Suara dari Balik Kabut</b><span>Patron Lumian. Memberi kekuatan, menagih harga.</span></div>`,
+mantra:`<h2>Mantra</h2><ul>
+<li><b>Eldritch Blast</b> — tanpa batas</li>
+<li><b>Hex</b> — kutukan</li>
+<li><b>Armor of Agathys</b> — es pelindung</li>
+<li><b>Charm Person</b> — dianggap teman sementara</li>
+<li><b>Suggestion</b> — menanamkan saran masuk akal</li>
+<li><b>Minor Illusion</b> — suara/gambar kecil palsu</li>
+<li><b>Prestidigitation</b> — trik kecil</li>
+<li><b>Thaumaturgy</b> — suara menggelegar, mata menyala</li></ul>`,
+janji:`<h2>Janji & Ancaman</h2><ul>
+<li>Perkumpulan akan datang. Tidak semua seperti Corvin.</li>
+<li>Dia belajar dari setiap suara dekat koin hitam, termasuk kebohongan.</li>
+<li>Perjanjian memakan penjaga yang takut. Pada yang percaya?</li>
+<li>Elro mungkin mulai bertanya-tanya.</li>
+<li>Urgon masih sakit. Lumian belum menemuinya.</li>
+<li>Dongeng berikutnya membentuk pahlawan yang bangun.</li></ul>`};
 let S=JSON.parse(localStorage.getItem("lumianCampaign")||"{}");
-S.hp=S.hp??24;S.slots=S.slots??[1,1];S.used=S.used||{};S.notes=S.notes||"";S.log=S.log||[];
+S.hp=S.hp??24;S.slots=S.slots??[1,1];S.used=S.used||{};S.notes=S.notes||"";S.log=S.log||[];S.bonus=S.bonus??3;
 const $=id=>document.getElementById(id);
-function save(){$("saved").textContent="Tersimpan otomatis ✓ "+new Date().toLocaleTimeString("id-ID");localStorage.setItem("lumianCampaign",JSON.stringify(S))}
+function save(){localStorage.setItem("lumianCampaign",JSON.stringify(S))}
 function render(){
  $("hpText").textContent=S.hp+" / 24";$("hpBar").style.width=Math.max(0,S.hp/24*100)+"%";
- $("slots").textContent=S.slots.map(x=>x?"●":"○").join(" ");
- $("inv").innerHTML=items.map((it,i)=>`<div class="item"><div class="${S.used[i]?'used':''}"><b>${it[0]}</b><br><span class="muted">${it[1]}</span></div>${it[2]?`<button class="secondary" onclick="toggleItem(${i})">${S.used[i]?"Pulihkan":"Tandai terpakai"}</button>`:""}</div>`).join("");
- $("notes").value=S.notes;$("diceLog").innerHTML=S.log.slice(-12).reverse().map(x=>`<div>${x}</div>`).join("");
+ $("slots").textContent=S.slots.map(x=>x?"●":"○").join("");
+ $("bonusText").textContent=(S.bonus>=0?"+":"")+S.bonus;
+ $("inv").innerHTML=items.map((it,i)=>`<div class="item ${S.used[i]?'used':''}" onclick="itemSheet(${i})"><div class="ic">${it[0]}</div><div class="nm">${it[1]}</div></div>`).join("");
+ if(document.activeElement!==$("notes"))$("notes").value=S.notes;
 }
 function hp(d){S.hp=Math.max(0,Math.min(24,S.hp+d));save();render()}
 function rest(){S.hp=24;S.slots=[1,1];save();render()}
-function toggleItem(i){S.used[i]=!S.used[i];save();render()}
+function bonusStep(d){S.bonus+=d;save();render()}
 $("slots").onclick=()=>{let i=S.slots.indexOf(1);if(i<0)S.slots=[1,1];else S.slots[i]=0;save();render()};
 $("notes").oninput=e=>{S.notes=e.target.value;save()};
-function roll(sides){let b=parseInt($("bonus").value)||0;let r=1+Math.floor(Math.random()*sides);let total=sides===20?r+b:r;
- $("diceFace").textContent=r;$("diceResult").textContent=sides===20?`d20: ${r} + bonus ${b} = ${total}`:`d${sides}: ${r}`;
- S.log.push(`🎲 d${sides} = ${r}${sides===20?` + ${b} = ${total}`:""}`);save();render()}
+function openSheet(k){$("sheetBody").innerHTML=sheets[k];$("sheet").classList.add("open")}
+function closeSheet(){$("sheet").classList.remove("open")}
+function itemSheet(i){const it=items[i];
+ $("sheetBody").innerHTML=`<h2>${it[0]} ${it[1]}</h2><p>${it[2]}</p>`+
+ (it[3]?`<button style="width:100%" onclick="toggleItem(${i})">${S.used[i]?"Pulihkan":"Tandai terpakai"}</button>`:"");
+ $("sheet").classList.add("open")}
+function toggleItem(i){S.used[i]=!S.used[i];save();render();itemSheet(i)}
+function roll(sides){let r=1+Math.floor(Math.random()*sides);
+ $("diceFace").textContent=sides===20?r+S.bonus:r;
+ $("diceResult").textContent=sides===20?`d20 ${r} ${S.bonus>=0?"+":"−"} ${Math.abs(S.bonus)}`:`d${sides}`;
+ S.log.push(`d${sides}=${r}`);save()}
 render();
 </script></body></html>
